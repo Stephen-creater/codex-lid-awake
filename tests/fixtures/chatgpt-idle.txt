@@ -1,0 +1,2 @@
+Assertion status system-wide:
+   pid 1200(ChatGPT): [0x0001] 00:01:02 PreventUserIdleDisplaySleep named: "Video Wake Lock"
