@@ -19,9 +19,9 @@ case "$USER_NAME" in *[!A-Za-z0-9._-]*|'') fail "unsupported account name: $USER
 [ -f "$SOURCE_DIR/configure-codex.sh" ] || fail "configure-codex.sh is missing"
 
 install_scoped_permission() {
-  if [ -e "$SUDOERS_FILE" ] \
-     && /usr/bin/sudo -n -l /usr/bin/pmset -a disablesleep 0 >/dev/null 2>&1 \
+  if /usr/bin/sudo -n -l /usr/bin/pmset -a disablesleep 0 >/dev/null 2>&1 \
      && /usr/bin/sudo -n -l /usr/bin/pmset -a disablesleep 1 >/dev/null 2>&1; then
+    echo "Reusing an existing exact pmset permission; it remains externally owned."
     return
   fi
   rule="$USER_NAME ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1"

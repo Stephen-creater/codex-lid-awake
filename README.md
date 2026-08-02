@@ -45,14 +45,14 @@ The installer is idempotent. It supports macOS 13 or later on Apple Silicon and 
 
 ## Security
 
-One native macOS authorization installs a root-owned sudoers rule allowing exactly:
+On a fresh Mac, one native macOS authorization installs a root-owned sudoers rule allowing exactly:
 
 ```text
 /usr/bin/pmset -a disablesleep 0
 /usr/bin/pmset -a disablesleep 1
 ```
 
-There are no wildcards and no general root shell. The service records whether it enabled the setting and restores only the state it owns, avoiding conflicts with unrelated keep-awake tools. See [the full security model](skills/codex-lid-awake/references/security.md).
+There are no wildcards and no general root shell. An existing equivalent permission may be reused without being claimed or removed. The service records whether it enabled the setting and restores only the state it owns, avoiding conflicts with unrelated keep-awake tools. See [the full security model](skills/codex-lid-awake/references/security.md).
 
 `pmset disablesleep` is undocumented by Apple and may change in a future macOS release. This project checks the real state on every transition and fails closed when authorization is unavailable.
 
