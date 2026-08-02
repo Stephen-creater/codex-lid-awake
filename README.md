@@ -1,5 +1,8 @@
 # Codex Lid Awake
 
+[![CI](https://github.com/Stephen-creater/codex-lid-awake/actions/workflows/ci.yml/badge.svg)](https://github.com/Stephen-creater/codex-lid-awake/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/Stephen-creater/codex-lid-awake)](https://github.com/Stephen-creater/codex-lid-awake/releases/latest)
+
 Keep a MacBook running with its lid closed **only while Codex Desktop is actively executing a task**. When the task ends, normal macOS lid-close sleep returns automatically.
 
 This repository ships as an agent Skill. It uses only built-in macOS tools, installs no third-party app, downloads no binary, and makes no network request after installation.
@@ -17,7 +20,7 @@ The controller does not equate an open Codex window with active work. It watches
 
 ## Install as a Skill
 
-Download `codex-lid-awake.skill` from the latest GitHub release and add it to Codex, or clone this repository and copy `skills/codex-lid-awake` into a supported Skill directory such as `~/.codex/skills/`.
+Download [`codex-lid-awake.skill`](https://github.com/Stephen-creater/codex-lid-awake/releases/latest/download/codex-lid-awake.skill) and add it to Codex, or clone this repository and copy `skills/codex-lid-awake` into a supported Skill directory such as `~/.codex/skills/`.
 
 Then ask Codex:
 
